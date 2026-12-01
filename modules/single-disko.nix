@@ -7,6 +7,10 @@
       cfg = config.single-disko;
     in
   {
+    imports = [
+      inputs.disko.nixosModules.disko
+    ];
+
     options.single-disko = {
       device = lib.mkOption {
         type = lib.types.str;
@@ -14,10 +18,6 @@
     };
 
     config = {
-      imports = [
-        inputs.disko.nixosModules.disko
-      ];
-      
       disko.devices.disk.main = {
         device = cfg.device;
         type = "disk";
