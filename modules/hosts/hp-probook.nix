@@ -7,6 +7,7 @@
       ({config, lib, pkgs, ...} : {
         imports = [
           self.nixosModules.home-manager-global
+          self.nixosModules.single-disko
         ];
 
         # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
@@ -35,6 +36,8 @@
           git.identityFile = "~/.ssh/github";
           
         });
+
+        single-disko.device = "/dev/sda";
 
         # This value determines the NixOS release from which the default
         # settings for stateful data, like file locations and database versions
