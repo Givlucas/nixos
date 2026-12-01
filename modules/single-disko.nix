@@ -1,6 +1,6 @@
 # TODO: This still needs to set impermance up now that we have our btrfs set up
 
-{inputs, ..}:
+{inputs, ... }:
 {
   flake.nixosModules.single-disko = ({ config, lib ,... }:
     let
@@ -14,6 +14,10 @@
     };
 
     config = {
+      imports = [
+        inputs.disko.nixosModules.disko
+      ];
+      
       disko.devices.disk.main = {
         device = cfg.device;
         type = "disk";
