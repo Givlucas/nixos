@@ -9,6 +9,7 @@
   {
     imports = [
       inputs.disko.nixosModules.disko
+      inputs.impermanence.nixosModules.impermanence
     ];
 
     options.single-disko = {
@@ -83,7 +84,7 @@
       '';
 
       # Persist essential system state
-      environment.persistence.${cfg.persistDir} = {
+      environment.persistence."/persist" = {
         hideMounts = true;
         directories = [
           "/etc/nixos"
