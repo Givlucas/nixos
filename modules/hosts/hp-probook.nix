@@ -4,6 +4,7 @@
     modules = [
       self.nixosModules.system-utils
       self.nixosModules.nix-commands
+      ./modules/hardware-configuration.nix
       ({config, lib, pkgs, ...} : {
         imports = [
           self.nixosModules.home-manager-global
@@ -37,7 +38,7 @@
           
         });
 
-        single-disko.device = "/dev/sda";
+        single-disko.device = "/dev/nvme0n1";
 
         # This value determines the NixOS release from which the default
         # settings for stateful data, like file locations and database versions
