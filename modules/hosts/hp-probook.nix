@@ -4,11 +4,11 @@
     modules = [
       self.nixosModules.system-utils
       self.nixosModules.nix-commands
-      ./modules/hardware-configuration.nix
       ({config, lib, pkgs, ...} : {
         imports = [
           self.nixosModules.home-manager-global
           self.nixosModules.single-disko
+          ./modules/hardware-configuration.nix
         ];
 
         # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
