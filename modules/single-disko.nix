@@ -66,7 +66,8 @@
       };
 
       # Boot loader configuration
-      # boot.loader.grub.devices = [ cfg.device ];
+      boot.loader.grub.devices = [ cfg.device ];
+      boot.loader.systemd-boot.enable = true;
 
       boot.initrd.systemd = {
         enable = true; # Default in 26.05
