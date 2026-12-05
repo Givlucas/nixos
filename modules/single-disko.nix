@@ -2,7 +2,7 @@
 
 {inputs, ... }:
 {
-  flake.nixosModules.single-disko = ({ config, lib ,... }:
+  flake.nixosModules.single-disko = ({ config, lib , utils, ... }:
     let
       cfg = config.single-disko;
     in
@@ -68,20 +68,41 @@
       # Boot loader configuration
       boot.loader.grub.devices = [ cfg.device ];
 
-      # Wipe root on boot using a btrfs snapshot
-      boot.initrd.postDeviceCommands = lib.mkAfter ''
-        mkdir -p /mnt
-        mount -o subvol=/ /dev/disk/by-partlabel/disk-main-btrfs /mnt
+      boot.initrd.systemd = {
+        enable = true; # Default in 26.05
+        services.wipe-root = {
+          # Specify dependencies explicitly
+          unitConfig.DefaultDependencies = false;
+          # The script needs to run to completion before this service is done
+          serviceConfig.Type = "oneshot";
+          # This service is required for boot to succeed
+          wantedBy = [ "initrd.target" ];
+          # Should complete before any file systems are mounted
+          before = [ "sysroot.mount" ];
 
-        if [[ -e /mnt/@root ]]; then
-          mkdir -p /mnt/@snapshots
-          timestamp=$(date --date="@$(stat -c %Y /mnt/@root)" "+%Y-%m-%d_%H:%M:%S")
-          mv /mnt/@root "/mnt/@snapshots/$timestamp"
-        fi
+          # Wait for the disk to appear
+          requires = [ "${utils.escapeSystemdPath cfg.device}.device" ];
+          after = [
+            "${utils.escapeSystemdPath cfg.device}.device"
+            # Allow hibernation to resume before trying to alter any data
+            "local-fs-pre.target"
+          ];
 
-        btrfs subvolume create /mnt/@root
-        umount /mnt
-      '';
+          script = ''
+            mkdir -p /mnt
+            mount -o subvol=/ /dev/disk/by-partlabel/disk-main-btrfs /mnt
+
+            if [[ -e /mnt/@root ]]; then
+              mkdir -p /mnt/@snapshots
+              timestamp=$(date --date="@$(stat -c %Y /mnt/@root)" "+%Y-%m-%d_%H:%M:%S")
+              mv /mnt/@root "/mnt/@snapshots/$timestamp"
+            fi
+
+            btrfs subvolume create /mnt/@root
+            umount /mnt
+          '';
+        };
+      };
 
       # Persist essential system state
       environment.persistence."/persist" = {
@@ -111,8 +132,8 @@
 
       # Ensure persist directory exists and has correct permissions
       systemd.tmpfiles.rules = [
-        "d ${cfg.persistDir} 0755 root root -"
-        "d ${cfg.persistDir}/home 0755 root root -"
+        "d /persist 0755 root root -"
+        "d /persist/home 0755 root root -"
       ];
 
     };
