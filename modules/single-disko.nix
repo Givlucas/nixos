@@ -67,7 +67,7 @@
 
       # Boot loader configuration
       boot.loader.grub.devices = [ cfg.device ];
-      boot.loader.systemd-boot.enable = true;
+      boot.loader.systemd-boot.enable = true; # TODO: so weird but these two lines need to be paired. I guess the systemd settings uses the grub devices setting? Need to make this more clean. Looks like "nodev" is a setting. Wonder what we need to do to break up this module. I don't like this needing to live here. Ideally this module is agnostic to what bootloader you are using?
 
       boot.initrd.systemd = {
         enable = true; # Default in 26.05
