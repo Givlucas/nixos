@@ -8,7 +8,7 @@
         imports = [
           self.nixosModules.home-manager-global
           self.nixosModules.single-disko
-          self.nixosModules.hardware
+          self.nixosModules.hardware # TODO: Does this even need to live here? seems wrong. Need a better way to handle this. Nixos anywhere is supposed to be able to autogen these but the flake parts breaks it. Do we even need it?
         ];
 
         # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
