@@ -1,5 +1,3 @@
-# TODO: This still needs to set impermance up now that we have our btrfs set up
-
 {inputs, ... }:
 {
   flake.nixosModules.single-disko = ({ config, lib , utils, ... }:
