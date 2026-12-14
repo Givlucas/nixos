@@ -2,7 +2,7 @@
   description = "My personal nixOS configs & modules";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/release-26.05"; # TODO: Since its falling on 26.05 should we swap back to 25.11? Seems to some sort of device failure? That will break alot of our settings though. Probably best to figure out what is breaking
+    nixpkgs.url = "github:NixOS/nixpkgs/release-25.11"; # TODO: Since its falling on 26.05 should we swap back to 25.11? Seems to some sort of device failure? That will break alot of our settings though. Probably best to figure out what is breaking
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
 
@@ -17,7 +17,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
