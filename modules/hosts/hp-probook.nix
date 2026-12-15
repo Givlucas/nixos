@@ -40,6 +40,12 @@
 
         single-disko.device = "/dev/nvme0n1";
 
+        hardware.graphics.enable = true;
+        services.xserver.videoDrivers = [ "nvidia" ];
+        hardware.nvidia.branch = "legacy_580";
+        hardware.nvidia.open = false;
+        nixpkgs.config.allowUnfree = true;
+
         # This value determines the NixOS release from which the default
         # settings for stateful data, like file locations and database versions
         # on your system were taken. It's perfectly fine and recommended to leave
