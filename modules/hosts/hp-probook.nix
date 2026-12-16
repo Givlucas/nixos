@@ -40,6 +40,7 @@
 
         single-disko.device = "/dev/nvme0n1";
 
+        # TODO: Adding this did fix the failure you where seeing from the nouveu driver. It boots now! However this probably shouldn't live here? not sure.
         hardware.graphics.enable = true;
         services.xserver.videoDrivers = [ "nvidia" ];
         hardware.nvidia.branch = "legacy_580";
