@@ -21,6 +21,7 @@
           extraGroups = [ "wheel" "dialout" "plugdev" "docker" "libvirtd" ];
           useDefaultShell = true;
           hashedPasswordFile = "/persist/secrets/lucas-password";
+          initialPassword = "passwd";
         };
 
         # 2)

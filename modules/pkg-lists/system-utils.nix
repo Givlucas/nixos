@@ -13,6 +13,7 @@
       tree
     ] ++ [
       inputs.personal-utils-mono.packages.${system}.gitroot
+      inputs.personal-utils-mono.packages.${system}.pswd
     ];
   });
 }
