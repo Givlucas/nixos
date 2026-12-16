@@ -4,12 +4,12 @@
     modules = [
       self.nixosModules.system-utils
       self.nixosModules.nix-commands
-      ({config, lib, pkgs, ...} : {
+      ({config, lib, pkgs, modulesPath, ...} : {
         imports = [
           self.nixosModules.home-manager-global
           self.nixosModules.single-disko
           self.nixosModules.legacy-nvidia
-          self.nixosModules.hardware # TODO: Does this even need to live here? seems wrong. Need a better way to handle this. Nixos anywhere is supposed to be able to autogen these but the flake parts breaks it. Do we even need it?
+          (modulesPath + "/installer/scan/not-detected.nix")
         ];
 
         # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
@@ -40,7 +40,16 @@
           
         });
 
+        # Hardware specific config
         single-disko.device = "/dev/nvme0n1";
+
+        boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
+        boot.initrd.kernelModules = [ ];
+        boot.kernelModules = [ "kvm-intel" ];
+        boot.extraModulePackages = [ ];
+
+        nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+        hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
         # This value determines the NixOS release from which the default
         # settings for stateful data, like file locations and database versions
