@@ -8,6 +8,7 @@
         imports = [
           self.nixosModules.home-manager-global
           self.nixosModules.single-disko
+          self.nixosModules.legacy-nvidia
           self.nixosModules.hardware # TODO: Does this even need to live here? seems wrong. Need a better way to handle this. Nixos anywhere is supposed to be able to autogen these but the flake parts breaks it. Do we even need it?
         ];
 
@@ -40,13 +41,6 @@
         });
 
         single-disko.device = "/dev/nvme0n1";
-
-        # TODO: Adding this did fix the failure you where seeing from the nouveu driver. It boots now! However this probably shouldn't live here? not sure.
-        hardware.graphics.enable = true;
-        services.xserver.videoDrivers = [ "nvidia" ];
-        hardware.nvidia.branch = "legacy_580";
-        hardware.nvidia.open = false;
-        nixpkgs.config.allowUnfree = true;
 
         # This value determines the NixOS release from which the default
         # settings for stateful data, like file locations and database versions
