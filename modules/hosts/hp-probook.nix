@@ -21,8 +21,8 @@
           extraGroups = [ "wheel" "dialout" "plugdev" "docker" "libvirtd" ];
           useDefaultShell = true;
           hashedPasswordFile = "/persist/secrets/lucas-password";
-          initialPassword = "passwd";
-        };
+          initialPassword = "passwd"; # TODO: This throws a warning but works as it should. Need to verify how this latching is working.
+        };                            # TODO: There was an additional thing to, the "secrets" dir is not created automaticall in persist.
 
         # 2)
         home-manager.users.lucas = ({ config, pkgs, ... }: {
