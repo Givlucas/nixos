@@ -1,4 +1,3 @@
-# TODO: there is no wifi... no nmtui
 {inputs, self, ...}: {
   flake.nixosConfigurations.hp-probook = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
