@@ -5,12 +5,13 @@
     modules = [
       self.nixosModules.system-utils
       self.nixosModules.nix-commands
+      self.nixosModules.legacy-nvidia
+      (modulesPath + "/installer/scan/not-detected.nix")
+      self.nixosModules.network-manager
       ({config, lib, pkgs, modulesPath, ...} : {
         imports = [
           self.nixosModules.home-manager-global
           self.nixosModules.single-disko
-          self.nixosModules.legacy-nvidia
-          (modulesPath + "/installer/scan/not-detected.nix")
         ];
 
         # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
@@ -20,7 +21,7 @@
         # 1)
         users.users.lucas = {
           isNormalUser = true;
-          extraGroups = [ "wheel" "dialout" "plugdev" "docker" "libvirtd" ];
+          extraGroups = [ "wheel" "dialout" "plugdev" "docker" "libvirtd" "legacy-nvidia" ];
           useDefaultShell = true;
           hashedPasswordFile = "/persist/secrets/lucas-password";
           initialPassword = "passwd"; # TODO: This throws a warning but works as it should. Need to verify how this latching is working.
