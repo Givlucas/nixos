@@ -6,7 +6,7 @@
       self.nixosModules.system-utils
       self.nixosModules.nix-commands
       self.nixosModules.legacy-nvidia
-      (modulesPath + "/installer/scan/not-detected.nix")
+      # (modulesPath + "/installer/scan/not-detected.nix")
       self.nixosModules.network-manager
       ({config, lib, pkgs, modulesPath, ...} : {
         imports = [
