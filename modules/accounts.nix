@@ -2,5 +2,6 @@
 {
   flake.nixosModules.accounts = ({ pkgs, ... } :
   {
+    imports = [];
   });
 }
