@@ -9,7 +9,7 @@
 
     options.accounts = {
       accounts = lib.mkOption {
-        type = lib.types.attrs;
+        type = lib.types.attrs; # TODO: Use submodules here for further typing. We are going to want to add some sub-options here to make this fully configurable while providing standard defaults ( like git, etc) https://nlewo.github.io/nixos-manual-sphinx/development/option-types.xml.html#submodule
       };
     };
 
