@@ -8,37 +8,13 @@
       self.nixosModules.network-manager
       ({config, lib, pkgs, modulesPath, ...} : {
         imports = [
-          self.nixosModules.home-manager-global
+          self.nixosModules.accounts
           self.nixosModules.single-disko
         ];
 
-        # TODO: Should probably make a USER module? Bundle home manager with basic user creation? this also formalizes your password storage scheme
-        # This will be useful to those ends: https://ryantm.github.io/nixpkgs/functions/library/attrsets/#function-library-lib.attrsets.getAttrs
-        # ../accounts.nix
-
-        # 1)
-        users.users.lucas = {
-          isNormalUser = true;
-          extraGroups = [ "wheel" "dialout" "plugdev" "docker" "libvirtd" "legacy-nvidia" ];
-          useDefaultShell = true;
-          hashedPasswordFile = "/persist/secrets/lucas-password";
-          initialPassword = "passwd"; # TODO: This throws a warning but works as it should. Need to verify how this latching is working.
-        };                            # TODO: There was an additional thing to, the "secrets" dir is not created automaticall in persist.
-
-        # 2)
-        home-manager.users.lucas = ({ config, pkgs, ... }: {
-          imports = [
-            self.homeModules.helix
-            self.homeModules.git
-          ];
-          home.homeDirectory = "/home/lucas";
-          home.stateVersion = "26.05"; # Did you read the comment?
-
-          git.user.name = "Lucas";
-          git.user.email = "lucas.givens@tutamail.com";
-          git.identityFile = "~/.ssh/github";
-          
-        });
+        accounts.accounts.lucas = {
+          test = "hello";
+        };
 
         # Hardware specific config
         single-disko.device = "/dev/nvme0n1";
