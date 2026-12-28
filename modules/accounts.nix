@@ -35,16 +35,9 @@
       }) cfg.accounts;
 
       home-manager.users = lib.attrsets.mapAttrs (name: value: {
-        imports = [
-          self.homeModules.helix
-          # self.homeModules.git
-        ] ++ cfg.accounts.${name}.homeModules;
+        imports = [ ] ++ cfg.accounts.${name}.homeModules;
         home.homeDirectory = "/home/${name}";
         home.stateVersion = "26.05"; # Did you read the comment?
-
-        # git.user.name = "Lucas";
-        # git.user.email = "lucas.givens@tutamail.com";
-        # git.identityFile = "~/.ssh/github";
       }) cfg.accounts;
     };
   });

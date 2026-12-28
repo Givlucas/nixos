@@ -14,6 +14,18 @@
 
         accounts.accounts.lucas = {
           extraGroups = [ "wheel" ];
+          homeModules = [
+            {
+              imports = [
+                self.homeModules.git
+                self.homeModules.helix
+              ];
+
+              git.user.name = "Lucas";
+              git.user.email = "lucas.givens@tutamail.com";
+              git.identityFile = "~/.ssh/github";
+            }
+          ];
         };
 
         # Hardware specific config
