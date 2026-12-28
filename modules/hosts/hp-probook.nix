@@ -13,7 +13,7 @@
         ];
 
         accounts.accounts.lucas = {
-          test = "hello";
+          extraGroups = [ "wheel" ];
         };
 
         # Hardware specific config
