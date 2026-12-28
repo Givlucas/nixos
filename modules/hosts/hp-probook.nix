@@ -12,6 +12,7 @@
           self.nixosModules.single-disko
         ];
 
+        accounts.persistDir = config.single-disko.persistDir;
         accounts.accounts.lucas = {
           extraGroups = [ "wheel" ];
           homeModules = [

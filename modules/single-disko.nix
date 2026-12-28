@@ -14,6 +14,10 @@
       device = lib.mkOption {
         type = lib.types.str;
       };
+      persistDir = lib.mkOption {
+        type = lib.types.str;
+        default = "/persist";
+      };
     };
 
     config = {
@@ -49,7 +53,7 @@
                     mountOptions = [ "compress=zstd" "noatime" ];
                   };
                   "@persist" = {
-                    mountpoint = "/persist";
+                    mountpoint = cfg.persistDir;
                     mountOptions = [ "compress=zstd" "noatime" ];
                   };
                   "@snapshots" = {
@@ -104,7 +108,7 @@
       };
 
       # Persist essential system state
-      environment.persistence."/persist" = {
+      environment.persistence.${cfg.persistDir} = {
         hideMounts = true;
         directories = [
           "/etc/nixos"
@@ -127,12 +131,12 @@
         ];
       };
 
-      fileSystems."/persist".neededForBoot = true;
+      fileSystems.${cfg.persistDir}.neededForBoot = true;
 
       # Ensure persist directory exists and has correct permissions
       systemd.tmpfiles.rules = [
-        "d /persist 0755 root root -"
-        "d /persist/home 0755 root root -"
+        "d ${cfg.persistDir} 0755 root root -"
+        "d ${cfg.persistDir}/home 0755 root root -"
       ];
 
     };
