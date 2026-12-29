@@ -64,6 +64,7 @@
         # TODO: Works but massive unspecified coupling here between this and single-disko. Where does "environtment.persistence" come from? Right now this will fail without a module that sets up impermence module, but we don't want to import this into single-disko or vice versa. Kinda specified via the cfg.accounts.persitDir var but is that enough??? Can't import here either because other wise every module that needs to update enviroment.persistence will need to import single-disko which will break. Asserstions?
         # https://nlewo.github.io/nixos-manual-sphinx/development/assertions.xml.html
         # https://carpenike.github.io/nix-config/adr/010-cross-module-dependency-patterns/
+        # or alternatively do some sort of function thing to generate a nixos module idk
         directories = [
           "Downloads"
           ".local"
