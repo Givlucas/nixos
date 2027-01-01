@@ -65,6 +65,7 @@
         # https://nlewo.github.io/nixos-manual-sphinx/development/assertions.xml.html
         # https://carpenike.github.io/nix-config/adr/010-cross-module-dependency-patterns/
         # or alternatively do some sort of function thing to generate a nixos module idk
+        # actually use the home manager module for persistence. I think this solves all of our problems neatly
         directories = [
           "Downloads"
           ".local"
